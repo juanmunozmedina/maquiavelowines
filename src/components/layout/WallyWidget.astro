@@ -8,10 +8,21 @@
 </section>
 
 <script>
+	const WALLY_CSS = 'https://embed.getwally.net/embed.css';
 	let scriptRequested = false;
 
 	function isWallyLoaded() {
 		return Boolean((window as any).WallyEmbed?.scriptLoaded);
+	}
+
+	// Astro elimina el <link> del <head> al navegar: lo restauramos si falta
+	function ensureWallyCss() {
+		if (document.querySelector(`link[href="${WALLY_CSS}"]`)) return;
+
+		const link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.href = WALLY_CSS;
+		document.head.appendChild(link);
 	}
 
 	function loadWallyScript() {
@@ -26,6 +37,9 @@
 
 	function initWally() {
 		if (!document.getElementById('wallyWidget')) return;
+
+		// El CSS primero, para que el spinner salga con estilos
+		ensureWallyCss();
 
 		// embed.js ya está en memoria: pedirle que reescanee el DOM (instantáneo)
 		if (isWallyLoaded()) {
