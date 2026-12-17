@@ -11,32 +11,14 @@ import aboutImage from '~/assets/nosotros.webp';
 			>
 			</div>
 			<div class="relative overflow-hidden rounded-2xl">
-				<button
-					type="button"
-					id="video-open"
-					class="block w-full cursor-pointer"
-					aria-label="Ver el vídeo de la cata de vinos Maquiavelo"
-					aria-haspopup="dialog"
-				>
-					<img
-						src={aboutImage.src}
-						alt="Cata de vinos Maquiavelo"
-						width="1200"
-						height="900"
-						loading="lazy"
-						class="aspect-4/3 w-full object-cover transition-transform duration-700 motion-safe:hover:scale-105"
-					/>
-					<span
-						class="pointer-events-none absolute inset-0 flex items-center justify-center"
-						aria-hidden="true"
-					>
-						<span class="flex size-16 items-center justify-center rounded-full bg-white/90 text-slate-900">
-							<svg viewBox="0 0 24 24" fill="currentColor" class="ml-1 size-7">
-								<path d="M8 5v14l11-7z"></path>
-							</svg>
-						</span>
-					</span>
-				</button>
+				<img
+					src={aboutImage.src}
+					alt="Cata de vinos Maquiavelo"
+					width="1200"
+					height="900"
+					loading="lazy"
+					class="aspect-4/3 w-full object-cover transition-transform duration-700 motion-safe:hover:scale-105"
+				/>
 			</div>
 		</div>
 
@@ -53,56 +35,4 @@ import aboutImage from '~/assets/nosotros.webp';
 			</p>
 		</div>
 	</div>
-
-	<dialog
-		id="video-dialog"
-		aria-label="Cata de vinos Maquiavelo"
-		class="m-auto w-[min(92vw,60rem)] max-w-none bg-transparent p-0 backdrop:bg-black/80"
-	>
-		<div class="flex justify-end pb-2">
-			<button
-				type="button"
-				id="video-close"
-				class="cursor-pointer rounded-full bg-white px-4 py-1 font-semibold text-slate-900"
-			>
-				Cerrar ✕
-			</button>
-		</div>
-		<div id="video-frame" class="aspect-video w-full bg-black"></div>
-	</dialog>
 </section>
-
-<script>
-	const VIDEO_URL = 'https://player.vimeo.com/video/940646226?autoplay=1&dnt=1';
-
-	function initVideo() {
-		const dialog = document.getElementById('video-dialog') as HTMLDialogElement | null;
-		const frame = document.getElementById('video-frame');
-		const open = document.getElementById('video-open');
-		const close = document.getElementById('video-close');
-		if (!dialog || !frame || !open || !close) return;
-
-		// El iframe solo se carga al abrir
-		open.onclick = () => {
-			const iframe = document.createElement('iframe');
-			iframe.src = VIDEO_URL;
-			iframe.title = 'Cata de vinos Maquiavelo';
-			iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-			iframe.className = 'h-full w-full border-0';
-			frame.replaceChildren(iframe);
-			dialog.showModal();
-		};
-
-		close.onclick = () => dialog.close();
-
-		// Cerrar al pulsar el fondo
-		dialog.onclick = (event) => {
-			if (event.target === dialog) dialog.close();
-		};
-
-		// Al cerrar (botón, fondo o Esc) se detiene el vídeo
-		dialog.onclose = () => frame.replaceChildren();
-	}
-
-	document.addEventListener('astro:page-load', initVideo);
-</script>
