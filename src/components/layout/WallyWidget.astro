@@ -9,7 +9,9 @@
 
 <script>
 	const WALLY_CSS = 'https://embed.getwally.net/embed.css';
+	const WALLY_JS = 'https://embed.getwally.net/embed.js';
 	let scriptRequested = false;
+	let checkTimer: number | undefined;
 
 	function isWallyLoaded() {
 		return Boolean((window as any).WallyEmbed?.scriptLoaded);
@@ -30,13 +32,44 @@
 		scriptRequested = true;
 
 		const script = document.createElement('script');
-		script.src = 'https://embed.getwally.net/embed.js';
+		script.src = WALLY_JS;
 		script.async = true;
+		// Si falla, se podrá reintentar en la siguiente navegación
+		script.onerror = () => {
+			scriptRequested = false;
+			script.remove();
+		};
 		document.head.appendChild(script);
 	}
 
+	// Oculta la sección solo si Wally falla o no llega a crear el iframe
+	function watchWally(widget: HTMLElement) {
+		const section = document.getElementById('section-wally-widget');
+		if (!section) return;
+
+		const start = Date.now();
+		window.clearInterval(checkTimer);
+		section.hidden = false;
+
+		checkTimer = window.setInterval(() => {
+			const elapsed = Date.now() - start;
+			const iframe = widget.querySelector('iframe');
+			const loaded = iframe?.style.opacity === '1' && iframe.style.display !== 'none';
+			const failed = iframe?.style.display === 'none' || (!iframe && elapsed >= 10000);
+
+			if (failed) section.hidden = true;
+
+			if (loaded || failed || elapsed >= 20000 || !widget.isConnected) {
+				window.clearInterval(checkTimer);
+			}
+		}, 500);
+	}
+
 	function initWally() {
-		if (!document.getElementById('wallyWidget')) return;
+		const widget = document.getElementById('wallyWidget');
+		if (!widget) return;
+
+		watchWally(widget);
 
 		// El CSS primero, para que el spinner salga con estilos
 		ensureWallyCss();

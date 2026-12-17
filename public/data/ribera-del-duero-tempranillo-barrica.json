@@ -4,6 +4,8 @@
 	"slug": "ribera-del-duero-tempranillo-barrica",
 	"tagline": "Maquiavelo Ribera del Duero Tempranillo Barrica, vino de autor.",
 	"medal": ["/assets/plata-2025.webp"],
+	"type": "tinto",
+	"description": "<div><p><b>Botella</b>: 75 cl.</p><p><b>Tipo de uva</b>: Tempranillo</p><p><b>Año</b>: Añada más reciente.</p><p><b>Denominación de origen</b>: Ribera del Duero</p></div><div><p><b>Descripción</b></p><p>Maquiavelo Ribera del Duero Tempranillo Barrica es un vino tinto de autor elaborado con uva tempranillo y con paso por barrica. Un tinto en el que la fruta se combina con suaves notas de madera. Galardonado con la medalla de Plata 2025. Ideal para acompañar carnes a la brasa, guisos, embutidos y quesos semicurados.</p><p><b>Recomendaciones</b></p><p>Servir entre 15 y 17°C. Conservar en posición horizontal. Una vez abierto, consumir preferentemente en un máximo de 2/3 días y tapar con el propio corcho.</p></div>",
 	"price": 1490,
 	"imageUrl": "/assets/ribera_tempranillo_barrica.webp",
 	"collectionIds": ["maquiavelo"],

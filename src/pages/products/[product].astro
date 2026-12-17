@@ -1,6 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
-import { getProductById } from 'storefront:client';
+import { getProductById, getProducts } from 'storefront:client';
 import { Breadcrumbs } from 'astro-breadcrumbs';
 import { Icon } from 'astro-icon/components';
 import Card from '~/components/ui/Card.tsx';
@@ -30,6 +30,11 @@ if (productResponse.error) {
 }
 
 const product = productResponse.data;
+
+const isRelated = (p: Product) => p.id !== product.id && p.type === product.type;
+
+const allProducts = await getProducts();
+const hasRelated = (allProducts.data?.items ?? []).some(isRelated);
 
 const productImageSrcs = [product.imageUrl, ...product.images.map((it) => it.url)];
 const productImages = await Promise.all(
@@ -216,35 +221,14 @@ if (!firstImage) throw new Error(`No se encontraron imágenes para el producto $
 			</p>
 		</div>
 
-		<ProductCarouselSection
-			heading="También te puede gustar"
-			filterProducts={(products) => {
-				const currentCollections = Array.isArray(product.collectionIds)
-					? product.collectionIds
-					: product.collectionIds
-						? [product.collectionIds]
-						: [];
-
-				const isInSameCollection = (p: Product): boolean => {
-					if (!p.collectionIds) return false;
-
-					const otherCollections = Array.isArray(p.collectionIds)
-						? p.collectionIds
-						: [p.collectionIds];
-
-					return otherCollections.some((cid) => currentCollections.includes(cid));
-				};
-
-				const isNotCurrent = (p: Product): boolean => p.id !== product.id;
-
-				const related = products.filter((p: Product) => isNotCurrent(p) && isInSameCollection(p));
-				const unrelated = products.filter(
-					(p: Product) => isNotCurrent(p) && !isInSameCollection(p),
-				);
-
-				return [...related, ...unrelated];
-			}}
-		/>
+		{
+			hasRelated && (
+				<ProductCarouselSection
+					heading="También te puede gustar"
+					filterProducts={(products) => products.filter(isRelated)}
+				/>
+			)
+		}
 
 		<CollectionSection />
 	</main>

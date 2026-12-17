@@ -8,6 +8,7 @@ export type Product = {
 	slug: string;
 	tagline: string | null;
 	medal?: Array<string>;
+	type?: 'tinto' | 'blanco' | 'rosado' | 'espumoso' | 'vermut';
 	/** A longer description of the product. */
 	description: string | null;
 	/** A link to technical sheet of the product. */
