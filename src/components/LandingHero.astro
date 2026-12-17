@@ -4,10 +4,11 @@ import lg from '~/assets/maquiavelo-banner-lg.webp';
 import md from '~/assets/maquiavelo-banner-md.webp';
 import sm from '~/assets/maquiavelo-banner-sm.webp';
 import xl from '~/assets/maquiavelo-banner-xl.webp';
+import '@fontsource-variable/playfair-display/wght-italic.css';
 ---
 
 <header
-	class="breakout focus-ring-light dark:text-base-theme-100 relative h-[384px] max-h-dvh content-center-safe justify-items-center gap-y-4 bg-black py-8 text-white md:h-[512px] md:gap-y-8 md:bg-bottom"
+	class="breakout focus-ring-light dark:text-base-theme-100 relative h-96 max-h-dvh content-center-safe justify-items-center gap-y-4 bg-black py-8 text-white md:h-[512px] md:gap-y-8 md:bg-bottom"
 >
 	<picture>
 		<source srcset={sm.src} media="(max-width: 640px)" />
@@ -19,13 +20,14 @@ import xl from '~/assets/maquiavelo-banner-xl.webp';
 			fetchpriority="high"
 			src={twoXl.src}
 			alt="Bodegas Maquiavelo"
-			class="breakout absolute inset-0 size-full object-cover object-right-bottom brightness-90"
+			class="breakout absolute inset-0 size-full object-cover object-bottom-right brightness-70"
 		/>
 	</picture>
 	<div
-		class="content relative text-3xl font-extrabold drop-shadow-md md:text-5xl md:leading-[50px]"
+		class="content relative text-3xl font-extrabold drop-shadow-md md:text-5xl md:leading-12.5"
 	>
-		<h1>Que hable el vino</h1>
+		<h1 class="text-balance font-['Playfair_Display_Variable',serif] font-semibold italic leading-snug">Vinos que se salen del guion</h1>
+		<div class="mx-auto mt-5 h-px w-24 bg-theme-base-300" aria-hidden="true"></div>
 	</div>
 	<div class="relative">
 		<a

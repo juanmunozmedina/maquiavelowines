@@ -6,7 +6,6 @@ import CollectionSection from '~/features/collection/CollectionSection.astro';
 import ProductCarouselSection from '~/features/product/ProductCarouselSection.astro';
 import PrimaryLayout from '~/layouts/PrimaryLayout.astro';
 import AboutSection from '~/components/layout/AboutSection.astro';
-import '@fontsource-variable/playfair-display/wght-italic.css';
 
 applyDefaultCacheHeaders(Astro.response.headers);
 ---
@@ -14,15 +13,6 @@ applyDefaultCacheHeaders(Astro.response.headers);
 <PrimaryLayout title="Bodegas Maquiavelo | Comprar vino y vermut online">
 	<LandingHero />
 	<main class="breakout mt-14 gap-y-8">
-		<div class="m-auto w-full max-w-3xl text-center text-theme-base-900 dark:text-theme-base-100">
-			<h2
-				class="text-balance font-['Playfair_Display_Variable',serif] text-2xl font-medium italic leading-snug md:text-4xl"
-			>
-				Vinos que se salen del guion
-			</h2>
-			<div class="mx-auto mt-5 h-px w-24 bg-theme-base-300 dark:bg-theme-base-600" aria-hidden="true">
-			</div>
-		</div>
 		<div class="content">
 			<ProductCarouselSection heading="Nuestros vinos" />
 		</div>
